@@ -76,5 +76,9 @@ try {
   throw error;
 }
 
+// Read the destination back: a second run must find the same bytes the repository ships.
+const written = readFileSync(target);
+if (!written.equals(png)) throw new Error('written entry.png differs from the repository image');
+
 const digest = createHash('sha256').update(png).digest('hex');
 console.log(`main.ts: ${target} · ${width}x${height} · ${png.length} bytes · sha256 ${digest}`);
